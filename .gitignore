@@ -1,0 +1,46 @@
+ # ------------------------------------------------------------------
+ # Music Transformer – Git ignore rules
+ # ------------------------------------------------------------------
+ # This project produces large checkpoint files and outputs during
+ # training and notebook experiments. These should NOT be committed
+ # to the repository (they can exceed GitHub’s 100MB limit).
+ # ------------------------------------------------------------------
+
+ # Python caches
+ __pycache__/
+ *.py[cod]
+ *$py.class
+
+ # Virtual environments (if created inside this repo)
+ venv/
+ .venv/
+
+ # Jupyter notebook checkpoints
+ .ipynb_checkpoints/
+
+ # ------------------------------------------------------------------
+ # Training artifacts (large, regenerable)
+ # ------------------------------------------------------------------
+
+ # Training checkpoints, logs, and outputs
+ training/checkpoints/
+ training/logs/
+ training/outputs/
+
+ # Notebook-generated checkpoints, logs, outputs, and examples
+ notebooks/checkpoints/
+ notebooks/logs/
+ notebooks/outputs/
+ notebooks/generated_examples/
+
+ # Generic large model files (if any slip outside these dirs)
+ *.pt
+ *.pth
+ *.ckpt
+ *.keras
+ *.h5
+
+ # TensorBoard logs
+ events.out.tfevents.*
+
+
