@@ -195,8 +195,20 @@ class TrainingConfig:
 
     @classmethod
     def from_dict(cls, config_dict):
-        """ Create config from dictionary. """
-        return cls(**config_dict)
+        """
+        Create config from dictionary.
+
+        Notes
+        -----
+        This is intentionally **backwards compatible** with older checkpoints.
+        If a checkpoint was saved with fields that no longer exist in the
+        current `TrainingConfig` (e.g. `use_positional_encoding`), those keys
+        are silently dropped before constructing the dataclass.
+        """
+        # Keep only keys that correspond to current dataclass fields
+        valid_fields = set(cls.__dataclass_fields__.keys())
+        filtered = {k: v for k, v in config_dict.items() if k in valid_fields}
+        return cls(**filtered)
 
 
 # ============================================================================
@@ -287,7 +299,6 @@ def get_medium_config() -> TrainingConfig:
         pre_norm=True,                  # Paper: Pre-LN (better than Post-LN)
         tie_weights=True,               # Paper: Yes (saves parameters)
         causal=True,                    # Autoregressive
-        use_positional_encoding=False,  # Paper: No absolute position
         
         # ========== Data Configuration ==========
         data_dir="../DataFiles/MAESTRO",
@@ -405,7 +416,6 @@ def get_full_config() -> TrainingConfig:
         pre_norm=True,                  # Paper: Pre-LN
         tie_weights=True,               # Paper: Yes
         causal=True,                    # Paper: Autoregressive
-        use_positional_encoding=False,  # Paper: Relative position only
         
         # ========== Data Configuration ==========
         data_dir="../DataFiles/MAESTRO",

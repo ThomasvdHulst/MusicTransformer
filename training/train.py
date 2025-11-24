@@ -258,7 +258,6 @@ def create_model(config: TrainingConfig) -> MusicTransformer:
         pre_norm=config.pre_norm,
         tie_weights=config.tie_weights,
         causal=config.causal,
-        use_positional_encoding=config.use_positional_encoding,
         compile_model=config.compile_model,
     )
     
